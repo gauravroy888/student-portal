@@ -157,3 +157,22 @@
   border: 1px solid var(--accent-cyan);
   color: var(--accent-cyan);
 }
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .courses-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .courses-grid-view {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .courses-grid-view {
+    grid-template-columns: 1fr;
+  }
+}

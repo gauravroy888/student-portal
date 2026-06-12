@@ -151,3 +151,14 @@ p {
   background: linear-gradient(180deg, rgba(5, 8, 17, 0.2) 0%, var(--bg-dark) 100%);
   z-index: -1;
 }
+
+/* Large Screen Optimization */
+@media (min-width: 1600px) {
+  .app-container {
+    max-width: 1920px;
+    margin: 0 auto;
+  }
+  html {
+    font-size: 18px;
+  }
+}

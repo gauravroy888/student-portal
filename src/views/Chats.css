@@ -233,3 +233,26 @@
   border-top: none;
   padding: 0;
 }
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .chats-sidebar {
+    width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .chats-layout {
+    flex-direction: column;
+  }
+  
+  .chats-sidebar {
+    width: 100%;
+    margin-bottom: 16px;
+    max-height: 300px;
+  }
+  
+  .active-chat {
+    min-height: 500px;
+  }
+}

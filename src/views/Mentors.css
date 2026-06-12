@@ -94,3 +94,36 @@
   flex: 1;
   justify-content: flex-end;
 }
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .mentors-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .mentors-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 768px) {
+  .mentor-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .mentor-row-actions {
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 12px;
+  }
+  
+  .mentors-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

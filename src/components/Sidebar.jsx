@@ -13,11 +13,11 @@ const navItems = [
   { id: 'settings', label: 'Settings', icon: Settings, path: '/settings' }
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ isOpen, closeMenu }) {
   const { profileImage } = useTheme();
 
   return (
-    <aside className="sidebar glass-panel">
+    <aside className={`sidebar glass-panel ${isOpen ? 'open' : ''}`}>
       <div className="profile-section">
         <div className="avatar-wrapper">
           <img src={profileImage} alt="Alex K." className="avatar" />
@@ -28,13 +28,14 @@ export default function Sidebar() {
       </div>
       
       <nav className="nav-menu">
-        {navItems.map(item => {
+        {navItems.map((item) => {
           const Icon = item.icon;
           return (
             <NavLink 
               key={item.id} 
-              to={item.path}
+              to={item.path} 
               className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              onClick={closeMenu}
             >
               <Icon size={20} className="nav-icon" />
               <span>{item.label}</span>
@@ -44,7 +45,11 @@ export default function Sidebar() {
       </nav>
       
       <div className="sidebar-footer">
-        <NavLink to="/notifications" className={({ isActive }) => `nav-link notification-btn ${isActive ? 'active' : ''}`}>
+        <NavLink 
+          to="/notifications" 
+          className={({ isActive }) => `nav-link notification-btn ${isActive ? 'active' : ''}`}
+          onClick={closeMenu}
+        >
           <div className="icon-wrapper">
             <Bell size={20} className="nav-icon" />
             <span className="badge">3</span>
